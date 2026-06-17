@@ -1,0 +1,95 @@
+/* ============================================================================
+   Atom — Light Theme token layer
+   The single source of truth for chrome color/elevation/type. UnoCSS `theme`
+   (uno.config.ts) maps utilities onto these vars; never hard-code a hex in a
+   component. Dark is a stub here — the light theme is the one we polish.
+   ========================================================================= */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces — cool architectural paper, not warm cream. */
+  --paper: #f4f6f8; /* app background / the drafting table */
+  --surface: #fbfcfd; /* panels */
+  --surface-high: #ffffff; /* raised: inputs, menus, popovers */
+  --sunken: #edeff3; /* wells, canvas trough, pressed quiet */
+
+  /* Ink — a cool slate ramp, never pure black. */
+  --ink: #0f1419; /* primary text */
+  --ink-2: #3a4150; /* secondary */
+  --ink-3: #69707e; /* tertiary / muted labels */
+  --ink-4: #9aa1ae; /* faint / placeholder / disabled */
+
+  /* Hairlines — the most important material in a measurement UI. */
+  --line: #e3e7ec; /* default hairline */
+  --line-2: #d2d8e0; /* stronger divider */
+  --line-3: #c0c7d1; /* active / hovered border */
+
+  /* Accent — electric indigo. The one place boldness is spent. */
+  --accent: #4351f0;
+  --accent-press: #3340d6;
+  --accent-ink: #2d38b8; /* accent as text on light */
+  --accent-soft: #ebecfe; /* selection / active fill */
+  --accent-line: #c7ccfb;
+
+  /* Functional — kept quiet and desaturated. */
+  --ok: #1f9d62;
+  --ok-soft: #e3f4ec;
+  --warn: #b7791f;
+  --warn-soft: #fbf1dc;
+  --danger: #d93a3f;
+  --danger-soft: #fbe7e8;
+
+  /* Canvas / wireframe — the X-ray surface. */
+  --xray: #2a3340; /* wireframe stroke */
+  --xray-fill: #f9fafb; /* wireframe interior tint */
+  --grid: #e6e9ee; /* dot/line measurement grid */
+  --tick: #c3c9d2; /* ruler registration ticks */
+
+  /* Elevation — low-spread, layered, instrument-like (no fluffy drop shadows). */
+  --e-1: 0 1px 1px rgba(15, 20, 25, 0.04), 0 1px 2px rgba(15, 20, 25, 0.05);
+  --e-2: 0 1px 2px rgba(15, 20, 25, 0.05), 0 3px 6px rgba(15, 20, 25, 0.06);
+  --e-3: 0 2px 6px rgba(15, 20, 25, 0.05), 0 12px 28px rgba(15, 20, 25, 0.1);
+  --focus: 0 0 0 3px var(--accent-soft);
+
+  /* Type — engineered grotesk + the workhorse + the data face. */
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Menlo', monospace;
+}
+
+/* Dark — deliberate stub so the toggle isn't broken; light is the polished one. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0c0f14;
+  --surface: #12161d;
+  --surface-high: #171c25;
+  --sunken: #0a0d12;
+  --ink: #eef1f5;
+  --ink-2: #b6bdc9;
+  --ink-3: #7d8593;
+  --ink-4: #525a68;
+  --line: #222834;
+  --line-2: #2c333f;
+  --line-3: #3a4250;
+  --accent: #6b76ff;
+  --accent-press: #828bff;
+  --accent-ink: #aab0ff;
+  --accent-soft: #1c2138;
+  --accent-line: #343c66;
+  --ok: #3fcf8e;
+  --ok-soft: #11231b;
+  --warn: #e0a93b;
+  --warn-soft: #2a2110;
+  --danger: #f0686c;
+  --danger-soft: #2a1517;
+  --xray: #aeb6c4;
+  --xray-fill: #11151c;
+  --grid: #1a1f28;
+  --tick: #2f3744;
+  --e-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --e-2: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --e-3: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --focus: 0 0 0 3px var(--accent-soft);
+}
