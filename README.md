@@ -1,49 +1,27 @@
-# Atom — A Headless Web Deconstructor
+# Atom
 
-> Ingest any production website. Deconstruct it 1:1 into atomic layout primitives.
-> Render it as an editable, normalized wireframe organism. Manipulate the *constraints*,
-> not the pixels.
+A reverse compiler that turns a live website into a typed graph of layout primitives.
 
-Atom is a **reverse compiler for the web**. You point it at `stripe.com`; it executes the
-real page, captures computed geometry and style, and de-compiles the noisy DOM into a strict,
-typed graph of layout primitives (`FlexContainer`, `GridContainer`, `TextPrimitive`, …). The
-graph is the source of truth. Everything you see — wireframe, 3D perspective "organism" view,
-constraint inspector — is a *projection* of that graph.
+**Reviewed 2026-11-27** · 2026-06-17 → 2026-06-17 · 1 commit
 
-The thesis: **frontend is just frontend.** What matters is the disciplined atomic structure
-underneath — spacing, gridding, alignment, the mathematical relationships that hold a layout
-together. Atom makes those relationships *directly manipulable* at button-speed, so design
-becomes a dynamic, experimental act instead of a pixel-pushing one.
+- **What it is** — Vite/React editor chrome plus four design docs; the compiler itself is still a specification.
+- **Focus** — Capture computed geometry and style, then edit the constraints that hold a layout together.
+- **Learning outcome** — Read a page as `FlexContainer`, `GridContainer`, and `TextPrimitive` nodes instead of a noisy DOM.
+- **Innovation** — One typed graph feeds every view — wireframe, 3D organism, inspector — so a constraint edit re-solves all of them.
+- **Build** — one-day build, 1 commit
 
-## The core loop (the "Reverse Function")
+## Screenshots / evidence
 
+No captured visual surface — planning-only commit; no rendered app has shipped yet.
+
+## Run
+
+```bash
+pnpm dev
+pnpm build
+pnpm typecheck
 ```
-[URL] → Capture (Playwright) → Normalize/Compile (Rust→WASM) → Primitive Graph (SurrealDB)
-      → Live Session (Convex) → Projections (DOM wireframe · Three.js organism · WebGPU SDF)
-      → Direct manipulation of constraints (Taffy + Cassowary) → Re-project → Export
-```
 
-## What you can do with the graph
+## Details
 
-- **Layer toggles, at button-speed** — strip to monochrome X-ray, toggle color, layout-only,
-  spacing-only, typography, shadows. View Transitions animate every toggle.
-- **Switch grid placements and intersections instantly** — re-solve layout live via Taffy +
-  Cassowary in WASM. No reload, no recompile.
-- **Edit constraints, not values** — `Width ≤ Parent − 40`, `Strength: Required`. Drag a node
-  out of its parent; the DAG re-solves and snaps.
-- **Tokenize** — extracted literal colors/fonts cluster into swappable design-system tokens.
-- **Export** — back to the canonical AST (JSON), or codegen clean React + Tailwind.
-
-## Documentation
-
-| Doc | What it pins down |
-|---|---|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System topology, monorepo layout, the SurrealDB/Convex boundary, the WASM core. |
-| [`docs/PRIMITIVE-SPEC.md`](docs/PRIMITIVE-SPEC.md) | The atomic primitive language + AST schema. **The contract everything depends on.** |
-| [`docs/STACK.md`](docs/STACK.md) | Every named library and the one job it owns (resolves the StyleX/UnoCSS/Tachyons overlap). |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Phased vertical slices. What ships first and why. |
-
-## Status
-
-**Planning.** No code yet — the build is gated on the NVIDIA NIM credentials. Phases 0–5 do
-not require NIM and can start immediately; AI enrichment (Phase 6) is where NIM lands.
+- Planned pipeline: Playwright capture → Rust/WASM normalization → SurrealDB graph → Convex session → Taffy + Cassowary solving. AI enrichment waits on NVIDIA NIM credentials.
